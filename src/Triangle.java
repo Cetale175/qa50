@@ -1,5 +1,3 @@
-package Geometry;
-
 class Triangle implements GeometricFigure {
     private double sideA;
     private double sideB;
@@ -17,6 +15,7 @@ class Triangle implements GeometricFigure {
 
     @Override
     public double getArea() {
+        // Формула Герона
         double p = (sideA + sideB + sideC) / 2;
         return Math.sqrt(p * (p - sideA) * (p - sideB) * (p - sideC));
     }

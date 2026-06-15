@@ -1,5 +1,3 @@
-package Geometry;
-
 class Rectangle implements GeometricFigure {
     private double width;
     private double height;

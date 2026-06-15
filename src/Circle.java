@@ -1,5 +1,3 @@
-package Geometry;
-
 class Circle implements GeometricFigure {
     private double radius;
     private String fillColor;
