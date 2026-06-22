@@ -5,16 +5,16 @@ public class Main {
 
         Set<Student> students = new HashSet<>();
 
-        students.add(new Student("Кирилл", "ИТ-101", 1,
+        students.add(new Student("Кирилл", "Java-101", 1,
                 Arrays.asList(5, 4, 3, 4)));
 
-        students.add(new Student("Анастасия", "ИТ-102", 2,
+        students.add(new Student("Анна", "Java-102", 2,
                 Arrays.asList(2, 2, 3, 2)));
 
-        students.add(new Student("Владимир", "ИТ-103", 1,
+        students.add(new Student("Владимир", "Java-103", 1,
                 Arrays.asList(5, 5, 4, 5)));
 
-        students.add(new Student("Елена", "ИТ-104", 3,
+        students.add(new Student("Елена", "Java-104", 3,
                 Arrays.asList(3, 3, 4, 3)));
 
         System.out.println("Студенты 1 курса:");
