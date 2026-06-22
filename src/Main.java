@@ -1,72 +1,104 @@
+import java.util.*;
 public class Main {
 
     public static void main(String[] args) {
 
-        String[][] array = {
-                {"15", "23", "7", "41"},
-                {"8", "12", "19", "30"},
-                {"55", "4", "ошибка", "17"},
-                {"9", "28", "33", "11"}
-        };
+        Set<Student> students = new HashSet<>();
 
-        try {
-            int result = sumArray(array);
-            System.out.println("Сумма элементов: " + result);
-        } catch (MyArraySizeException e) {
-            System.out.println("Ошибка размера массива: " + e.getMessage());
-        } catch (MyArrayDataException e) {
-            System.out.println("Ошибка данных массива: " + e.getMessage());
-        }
+        students.add(new Student("Кирилл", "ИТ-101", 1,
+                Arrays.asList(5, 4, 3, 4)));
 
-        try {
-            int[] numbers = {1, 2, 3};
-            System.out.println(numbers[5]);
-        } catch (ArrayIndexOutOfBoundsException e) {
-            System.out.println("Выход за границы массива: " + e.getMessage());
+        students.add(new Student("Анастасия", "ИТ-102", 2,
+                Arrays.asList(2, 2, 3, 2)));
+
+        students.add(new Student("Владимир", "ИТ-103", 1,
+                Arrays.asList(5, 5, 4, 5)));
+
+        students.add(new Student("Елена", "ИТ-104", 3,
+                Arrays.asList(3, 3, 4, 3)));
+
+        System.out.println("Студенты 1 курса:");
+        printStudents(students, 1);
+
+        removeLowGradeStudents(students);
+
+        System.out.println("\nПосле удаления неуспевающих:");
+        students.forEach(System.out::println);
+
+        promoteStudents(students);
+
+        System.out.println("\nПосле перевода на следующий курс:");
+        students.forEach(System.out::println);
+    }
+
+
+    public static void removeLowGradeStudents(Set<Student> students) {
+        students.removeIf(student -> student.getAverageGrade() < 3);
+    }
+
+
+    public static void promoteStudents(Set<Student> students) {
+        for (Student student : students) {
+            if (student.getAverageGrade() >= 3) {
+                student.setCourse(student.getCourse() + 1);
+            }
         }
     }
 
-    public static int sumArray(String[][] array)
-            throws MyArraySizeException, MyArrayDataException {
 
-        if (array.length != 4) {
-            throw new MyArraySizeException(
-                    "Количество строк должно быть равно 4");
-        }
-
-        for (String[] row : array) {
-            if (row.length != 4) {
-                throw new MyArraySizeException(
-                        "Количество столбцов должно быть равно 4");
+    public static void printStudents(Set<Student> students, int course) {
+        for (Student student : students) {
+            if (student.getCourse() == course) {
+                System.out.println(student.getName());
             }
         }
+    }
+}
 
+class Student {
+
+    private String name;
+    private String group;
+    private int course;
+    private List<Integer> grades;
+
+    public Student(String name, String group, int course,
+                   List<Integer> grades) {
+        this.name = name;
+        this.group = group;
+        this.course = course;
+        this.grades = grades;
+    }
+
+    public double getAverageGrade() {
         int sum = 0;
 
-        for (int i = 0; i < array.length; i++) {
-            for (int j = 0; j < array[i].length; j++) {
-                try {
-                    sum += Integer.parseInt(array[i][j]);
-                } catch (NumberFormatException e) {
-                    throw new MyArrayDataException(
-                            "Неверные данные в ячейке [" + i + "][" + j +
-                                    "]: \"" + array[i][j] + "\"");
-                }
-            }
+        for (Integer grade : grades) {
+            sum += grade;
         }
 
-        return sum;
+        return (double) sum / grades.size();
     }
-}
 
-class MyArraySizeException extends Exception {
-    public MyArraySizeException(String message) {
-        super(message);
+    public String getName() {
+        return name;
     }
-}
 
-class MyArrayDataException extends Exception {
-    public MyArrayDataException(String message) {
-        super(message);
+    public int getCourse() {
+        return course;
+    }
+
+    public void setCourse(int course) {
+        this.course = course;
+    }
+
+    @Override
+    public String toString() {
+        return "Student{" +
+                "name='" + name + '\'' +
+                ", group='" + group + '\'' +
+                ", course=" + course +
+                ", average=" + getAverageGrade() +
+                '}';
     }
 }
