@@ -1,104 +1,39 @@
 import java.util.*;
+
 public class Main {
 
     public static void main(String[] args) {
 
-        Set<Student> students = new HashSet<>();
+        PhoneBook phoneBook = new PhoneBook();
 
-        students.add(new Student("Кирилл", "ИТ-101", 1,
-                Arrays.asList(5, 4, 3, 4)));
+        phoneBook.add("Селезнев", "8-965-369-17-89");
+        phoneBook.add("Букин", "8-913-111-22-44");
+        phoneBook.add("Голощапов", "8-900-715-27-17");
+        phoneBook.add("Фриц", "8-936-122-85-52");
 
-        students.add(new Student("Анастасия", "ИТ-102", 2,
-                Arrays.asList(2, 2, 3, 2)));
-
-        students.add(new Student("Владимир", "ИТ-103", 1,
-                Arrays.asList(5, 5, 4, 5)));
-
-        students.add(new Student("Елена", "ИТ-104", 3,
-                Arrays.asList(3, 3, 4, 3)));
-
-        System.out.println("Студенты 1 курса:");
-        printStudents(students, 1);
-
-        removeLowGradeStudents(students);
-
-        System.out.println("\nПосле удаления неуспевающих:");
-        students.forEach(System.out::println);
-
-        promoteStudents(students);
-
-        System.out.println("\nПосле перевода на следующий курс:");
-        students.forEach(System.out::println);
-    }
-
-
-    public static void removeLowGradeStudents(Set<Student> students) {
-        students.removeIf(student -> student.getAverageGrade() < 3);
-    }
-
-
-    public static void promoteStudents(Set<Student> students) {
-        for (Student student : students) {
-            if (student.getAverageGrade() >= 3) {
-                student.setCourse(student.getCourse() + 1);
-            }
-        }
-    }
-
-
-    public static void printStudents(Set<Student> students, int course) {
-        for (Student student : students) {
-            if (student.getCourse() == course) {
-                System.out.println(student.getName());
-            }
-        }
+        System.out.println("Селезнев: " + phoneBook.get("Селезнев"));
+        System.out.println("Букин: " + phoneBook.get("Букин"));
+        System.out.println("Смирнов: " + phoneBook.get("Смирнов"));
     }
 }
 
-class Student {
+class PhoneBook {
 
-    private String name;
-    private String group;
-    private int course;
-    private List<Integer> grades;
+    private Map<String, List<String>> phoneBook = new HashMap<>();
 
-    public Student(String name, String group, int course,
-                   List<Integer> grades) {
-        this.name = name;
-        this.group = group;
-        this.course = course;
-        this.grades = grades;
+    public void add(String surname, String phoneNumber) {
+
+        phoneBook.computeIfAbsent(
+                surname,
+                k -> new ArrayList<>()
+        ).add(phoneNumber);
     }
 
-    public double getAverageGrade() {
-        int sum = 0;
+    public List<String> get(String surname) {
 
-        for (Integer grade : grades) {
-            sum += grade;
-        }
-
-        return (double) sum / grades.size();
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public int getCourse() {
-        return course;
-    }
-
-    public void setCourse(int course) {
-        this.course = course;
-    }
-
-    @Override
-    public String toString() {
-        return "Student{" +
-                "name='" + name + '\'' +
-                ", group='" + group + '\'' +
-                ", course=" + course +
-                ", average=" + getAverageGrade() +
-                '}';
+        return phoneBook.getOrDefault(
+                surname,
+                Collections.emptyList()
+        );
     }
 }
