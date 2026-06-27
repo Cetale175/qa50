@@ -1,19 +1,18 @@
 package org.example;
 
-import org.junit.jupiter.api.Test;
+import org.testng.annotations.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.testng.Assert.*;
 
-class TriangleTest {
+public class TriangleTest {
 
     @Test
-    void areaTest() {
-        assertEquals(50, Triangle.area(20, 5));
+    public void areaTest() {
+        assertEquals(Triangle.area(10,5),25.0);
     }
 
-    @Test
-    void invalidTriangle() {
-        assertThrows(IllegalArgumentException.class,
-                () -> Triangle.area(-1,5));
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void invalidTriangle() {
+        Triangle.area(-1,5);
     }
 }

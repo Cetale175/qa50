@@ -1,34 +1,33 @@
 package org.example;
 
-import org.junit.jupiter.api.Test;
+import org.testng.annotations.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.testng.Assert.*;
 
-class CalculatorTest {
+public class CalculatorTest {
 
     @Test
-    void addTest() {
-        assertEquals(15, Calculator.add(10, 5));
+    public void addTest() {
+        assertEquals(Calculator.add(3,4),7);
     }
 
     @Test
-    void subtractTest() {
-        assertEquals(8, Calculator.subtract(10, 2));
+    public void subtractTest() {
+        assertEquals(Calculator.subtract(5,3),2);
     }
 
     @Test
-    void multiplyTest() {
-        assertEquals(36, Calculator.multiply(6, 6));
+    public void multiplyTest() {
+        assertEquals(Calculator.multiply(4,5),20);
     }
 
     @Test
-    void divideTest() {
-        assertEquals(2.5, Calculator.divide(5, 2));
+    public void divideTest() {
+        assertEquals(Calculator.divide(10,2),5.0);
     }
 
-    @Test
-    void divideByZero() {
-        assertThrows(ArithmeticException.class,
-                () -> Calculator.divide(10,0));
+    @Test(expectedExceptions = ArithmeticException.class)
+    public void divideByZero() {
+        Calculator.divide(10,0);
     }
 }

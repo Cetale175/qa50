@@ -1,24 +1,23 @@
 package org.example;
 
-import org.junit.jupiter.api.Test;
+import org.testng.annotations.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.testng.Assert.*;
 
-class FactorialTest {
+public class FactorialTest {
 
     @Test
-    void factorialFive() {
-        assertEquals(24, Factorial.factorial(4));
+    public void factorialFive() {
+        assertEquals(Factorial.factorial(5),120);
     }
 
     @Test
-    void factorialZero() {
-        assertEquals(1, Factorial.factorial(0));
+    public void factorialZero() {
+        assertEquals(Factorial.factorial(0),1);
     }
 
-    @Test
-    void negativeNumber() {
-        assertThrows(IllegalArgumentException.class,
-                () -> Factorial.factorial(-5));
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void negativeNumber() {
+        Factorial.factorial(-5);
     }
 }
