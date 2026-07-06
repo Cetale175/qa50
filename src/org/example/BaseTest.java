@@ -1,12 +1,27 @@
 package org.example;
 
-import io.restassured.RestAssured;
-import org.junit.jupiter.api.BeforeAll;
+import org.openqa.selenium.WebDriver;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 
 public class BaseTest {
 
-    @BeforeAll
-    static void setup() {
-        RestAssured.baseURI = "https://postman-echo.com";
+    protected WebDriver driver;
+
+    @BeforeMethod
+    public void setup() {
+
+        driver = DriverFactory.createDriver();
+
+        driver.get("https://www.mts.by/");
+
     }
+
+    @AfterMethod
+    public void tearDown() {
+
+        driver.quit();
+
+    }
+
 }
