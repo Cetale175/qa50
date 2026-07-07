@@ -1,76 +1,124 @@
 package org.example;
 
-import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-public class PaymentTests {
+import java.time.Duration;
+import java.util.List;
 
-    private WebDriver driver;
-    private HomePage homePage;
 
-    @BeforeMethod
-    public void setUp() {
+public class PaymentTests extends BaseTest {
 
-        driver = DriverFactory.createDriver();
+    @Test
+    public void checkConnectionPlaceholders() {
 
-        driver.get("https://www.mts.by/");
+        HomePage page = new HomePage(driver);
 
-        homePage = new HomePage(driver);
+        Assert.assertEquals(page.getPhonePlaceholder(),
+                "Номер телефона");
+
+        Assert.assertEquals(page.getSumPlaceholder(),
+                "Сумма");
+
+        Assert.assertEquals(page.getEmailPlaceholder(),
+                "E-mail для отправки чека");
     }
 
     @Test
-    public void checkBlockTitle() {
+    public void checkConnectionPaymentWindow(){
 
-        String actual = homePage.getBlockTitle()
-                .replace("\r", "")
-                .replace("\n", " ")
-                .replaceAll("\\s+", " ")
-                .trim();
 
-        Assert.assertEquals(
-                actual.toLowerCase(),
-                "онлайн пополнение без комиссии"
+
+        HomePage homePage =
+                new HomePage(driver);
+
+
+
+        homePage.fillConnection(
+                "297777777",
+                "100",
+                "test@test.com"
         );
-    }
 
-    @Test
-    public void checkPaymentSystems() {
 
-        Assert.assertTrue(homePage.isVisaDisplayed());
-        Assert.assertTrue(homePage.isMasterCardDisplayed());
-        Assert.assertTrue(homePage.isBelkartDisplayed());
 
-    }
+        String oldUrl = driver.getCurrentUrl();
 
-    @Test
-    public void checkMoreInfoLink() {
 
-        homePage.clickMoreInfo();
-
-        Assert.assertTrue(driver.getCurrentUrl().contains("poryadok-oplaty"));
-
-    }
-
-    @Test
-    public void checkContinueButton() {
-
-        homePage.enterPhone("297777777");
-        homePage.enterAmount("100");
-        homePage.enterEmail("test@test.com");
 
         homePage.clickContinue();
 
-        Assert.assertTrue(homePage.isPaymentFormDisplayed());
 
-    }
 
-    @AfterMethod
-    public void tearDown() {
 
-        driver.quit();
+        WebDriverWait wait =
+                new WebDriverWait(
+                        driver,
+                        Duration.ofSeconds(40)
+                );
+
+
+
+
+        // ждём изменения страницы
+
+        wait.until(
+                ExpectedConditions.not(
+                        ExpectedConditions.urlToBe(oldUrl)
+                )
+        );
+
+
+
+
+        PaymentPage paymentPage =
+                new PaymentPage(driver);
+
+
+
+        paymentPage.waitPaymentPage();
+
+
+
+
+        Assert.assertEquals(
+                paymentPage.getAmount(),
+                "100.00 BYN"
+        );
+
+
+
+        Assert.assertTrue(
+                paymentPage.getButtonText()
+                        .contains("100.00 BYN")
+        );
+
+
+
+        Assert.assertTrue(
+                paymentPage.getPaymentInfo()
+                        .contains("375297777777")
+        );
+
+
+
+        Assert.assertTrue(
+                paymentPage.isVisaDisplayed()
+        );
+
+
+        Assert.assertTrue(
+                paymentPage.isMastercardDisplayed()
+        );
+
+
+        Assert.assertTrue(
+                paymentPage.isBelkartDisplayed()
+        );
 
     }
 }
